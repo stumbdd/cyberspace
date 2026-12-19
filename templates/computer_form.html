@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Компьютер | CyberSpace{% endblock %}
+
+{% block content %}
+
+<section class="auth">
+
+    <a href="/admin">К списку</a>
+
+    <h1>{{ "ПК №" ~ pc.number if pc and pc.id else "Новый компьютер" }}</h1>
+
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" action="/admin/computers{% if pc and pc.id %}?pc_id={{ pc.id }}{% endif %}">
+
+        <label>Номер
+            <input type="number" name="number"
+                   value="{{ pc.number if pc else '' }}"
+                   min="1" max="9999" required>
+        </label>
+
+        <label>Процессор
+            <input name="cpu"
+                   value="{{ pc.cpu if pc else '' }}"
+                   maxlength="100" required>
+        </label>
+
+        <label>Видеокарта
+            <input name="gpu"
+                   value="{{ pc.gpu if pc else '' }}"
+                   maxlength="100" required>
+        </label>
+
+        <label>ОЗУ, ГБ
+            <input type="number" name="ram"
+                   value="{{ pc.ram if pc else '' }}"
+                   min="1" max="4096" required>
+        </label>
+
+        <label>Монитор, Гц
+            <input type="number" name="monitor_hz"
+                   value="{{ pc.monitor_hz if pc else '' }}"
+                   min="1" max="2000" required>
+        </label>
+
+        <label>Тариф
+            <select name="tariff_id" required>
+
+                {% for tariff in tariffs %}
+
+                    <option value="{{ tariff.id }}"
+                        {% if pc and pc.tariff_id == tariff.id %}selected{% endif %}>
+                        {{ tariff.name }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+        </label>
+
+        <label>Состояние
+            <select name="is_active">
+                <option value="true">Включён</option>
+                <option value="false" {% if pc and not pc.is_active %}selected{% endif %}>
+                    Отключён
+                </option>
+            </select>
+        </label>
+
+        <button type="submit">Сохранить</button>
+
+    </form>
+
+    {% if pc and pc.id %}
+
+        <form method="post" action="/admin/computers/{{ pc.id }}/delete"
+              onsubmit="return confirm('Удалить компьютер?')">
+
+            <button type="submit" class="delete">Удалить</button>
+
+        </form>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

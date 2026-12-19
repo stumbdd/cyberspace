@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CyberSpace{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}?v=8">
+</head>
+<body>
+    {% set current = request.state.user | default(none) %}
+    {% set path = request.url.path %}
+
+    <header>
+        <div class="bar">
+            <a class="logo" href="/">Cyber<span>Space</span></a>
+            <nav>
+                <a href="/" {% if path == "/" %}aria-current="page"{% endif %}>Главная</a>
+                <a href="/computers" {% if path == "/computers" %}aria-current="page"{% endif %}>Компьютеры</a>
+                {% if current %}
+                    <a href="/bookings" {% if path == "/bookings" %}aria-current="page"{% endif %}>Мои брони</a>
+                    {% if current.role == "admin" %}
+                        <a href="/admin" {% if path.startswith("/admin") %}aria-current="page"{% endif %}>Управление</a>
+                    {% endif %}
+                {% endif %}
+            </nav>
+
+            <div class="account">
+                {% if current %}
+                    <span>{{ current.username }}</span>
+                    <form action="/logout" method="post">
+                        <button class="outline">Выйти</button>
+                    </form>
+                {% else %}
+                    <a href="/login">Войти</a>
+                    <a class="outline" href="/register">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

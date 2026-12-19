@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Мои бронирования | CyberSpace{% endblock %}
+
+{% block content %}
+
+<section class="catalog">
+
+
+
+    <h1>Мои бронирования</h1>
+
+    <a class="action" href="/computers">Выбрать компьютер</a>
+
+    {% for booking, number in bookings %}
+
+        {% set start = booking.start_time.astimezone(msk) %}
+        {% set end = booking.end_time.astimezone(msk) %}
+
+        <article class="reservation">
+
+            <h2>ПК №{{ number }} · {{ booking.total_price }} ₽</h2>
+
+            <p>
+                {{ start.strftime("%d.%m.%Y") }}
+                с {{ start.strftime("%H:%M") }}
+                до {{ end.strftime("%H:%M") }}
+            </p>
+
+            {% if booking.status == "cancelled" %}
+
+                <span class="busy">Отменено</span>
+
+            {% elif end <= now %}
+
+                <span>Завершено</span>
+
+            {% elif start <= now %}
+
+                <span>В процессе</span>
+
+            {% else %}
+
+                <span class="free">Предстоит</span>
+
+                <form action="/bookings/{{ booking.id }}/cancel" method="post">
+                    <button class="delete" type="submit">
+                        Отменить бронь
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </article>
+
+    {% else %}
+
+        <p>У тебя пока нет бронирований</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

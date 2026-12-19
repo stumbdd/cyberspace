@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Управление клубом{% endblock %}
+
+{% block content %}
+
+<section class="catalog">
+
+    <div class="jump">
+        <a href="#computers">Компьютеры</a>
+        <a href="#tariffs">Тарифы</a>
+        <a href="#bookings">Бронирования</a>
+    </div>
+
+    <h1>Управление клубом</h1>
+
+    <div class="tools" id="computers">
+        <a class="action" href="/admin/computers/new">Добавить компьютер</a>
+        <form class="upload" action="/admin/computers/import"
+              method="post" enctype="multipart/form-data">
+            <input type="file" aria-label="Файл CSV" name="file" accept=".csv" required>
+            <button type="submit">Импортировать CSV</button>
+        </form>
+    </div>
+
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    <div class="table-wrap">
+
+        <table>
+            <tr>
+                <th>ПК</th>
+                <th>Видеокарта</th>
+                <th>Тариф</th>
+                <th>Состояние</th>
+            </tr>
+
+            {% for pc, tariff in pcs %}
+
+                <tr>
+                    <td>
+                        <a href="/admin/computers/{{ pc.id }}">
+                            ПК №{{ pc.number }}
+                        </a>
+                    </td>
+
+                    <td>{{ pc.gpu }}</td>
+                    <td>{{ tariff }}</td>
+                    <td>{{ "Включён" if pc.is_active else "Отключён" }}</td>
+                </tr>
+
+            {% else %}
+
+                <tr>
+                    <td colspan="4">Компьютеров пока нет</td>
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <h2 id="tariffs">Тарифы</h2>
+    <div class="prices">
+
+        {% for tariff in tariffs %}
+            <form class="price" action="/admin/tariffs/{{ tariff.id }}" method="post">
+                <label>
+                    {{ tariff.name }}
+                    <input type="number" name="price" min="1" max="100000"
+                           value="{{ tariff.price_per_hour }}" required>
+                    ₽/ч
+                </label>
+                <button type="submit">Сохранить</button>
+            </form>
+        {% endfor %}
+
+    </div>
+
+    <h2 id="bookings">Все бронирования</h2>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <tr>
+                <th>Логин</th>
+                <th>ПК</th>
+                <th>Дата и время (МСК)</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+            </tr>
+
+            {% for booking, name, number in bookings %}
+
+                {% set start = booking.start_time.astimezone(msk) %}
+                {% set end = booking.end_time.astimezone(msk) %}
+
+                <tr>
+
+                    <td>{{ name }}</td>
+
+                    <td>№{{ number }}</td>
+
+                    <td>
+                        {{ start.strftime("%d.%m.%Y %H:%M") }}
+                        до {{ end.strftime("%H:%M") }}
+                    </td>
+
+                    <td>{{ booking.total_price }} ₽</td>
+
+                    <td>
+
+                        {% if booking.status == "cancelled" %}
+
+                            Отменено
+
+                        {% elif end <= now %}
+
+                            Завершено
+
+                        {% elif start <= now %}
+
+                            В процессе
+
+                        {% else %}
+
+                            Предстоит
+
+                            <form action="/admin/bookings/{{ booking.id }}/cancel"
+                                method="post"
+                                onsubmit="return confirm('Отменить бронь?')">
+
+                                <button type="submit">Отменить</button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% else %}
+
+                <tr>
+                    <td colspan="5">Бронирований пока нет</td>
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

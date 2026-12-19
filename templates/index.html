@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}CyberSpace | Компьютерный клуб{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p>Компьютерный клуб</p>
+    <h1>Cyber<span>Space</span></h1>
+    <div class="hours">Ежедневно с 10:00 до 00:00</div>
+    <a class="action" href="/computers">Выбрать компьютер <span aria-hidden="true">↗</span></a>
+</section>
+
+<section>
+    <h2>Залы и тарифы</h2>
+    <div class="tariffs">
+        {% for tariff in tariffs %}
+            <a class="tariff" href="/computers#zone-{{ tariff.id }}">
+                <h3>{{ tariff.name }}</h3>
+                <p>{{ tariff.description }}</p>
+                <strong>{{ tariff.price_per_hour }} ₽ <small>/ час</small></strong>
+            </a>
+        {% else %}
+            <p>Тарифов пока нет</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

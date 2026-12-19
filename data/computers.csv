@@ -1,0 +1,3 @@
+number,cpu,gpu,ram,monitor_hz,tariff,is_active
+22,Intel Core i5-12400F,RTX 3060,16,144,Standard,true
+23,Intel Core i7-13700F,RTX 4070,32,240,VIP,true

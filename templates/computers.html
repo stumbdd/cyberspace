@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Компьютеры | CyberSpace{% endblock %}
+
+{% block content %}
+
+<section class="catalog">
+
+
+    <h1>Выбор компьютера</h1>
+
+    <form id="period">
+
+        <label>Дата
+            <input type="date" name="day" min="{{ today }}" value="{{ today }}" required>
+        </label>
+
+        <label>Начало (МСК)
+            <select name="hour">
+                {% for hour in range(10, 24) %}
+                    <option value="{{ hour }}">{{ hour }}:00</option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Часов
+            <input type="number" name="hours" min="1" max="14" value="1" required>
+        </label>
+
+        <button type="submit">Проверить места</button>
+
+    </form>
+
+    <p id="result" role="status">Выбери время и нажми «Проверить места».</p>
+
+    {% for tariff in tariffs %}
+
+        <h2 id="zone-{{ tariff.id }}">{{ tariff.name }} <small>{{ tariff.price_per_hour }} ₽/ч</small></h2>
+
+        <div class="pcs">
+
+            {% for pc in pcs if pc.tariff_id == tariff.id %}
+
+                <details class="pc">
+
+                    <summary>
+                        <b>ПК №{{ pc.number }}</b>
+
+                        {% if pc.is_active %}
+                            <span class="state" data-id="{{ pc.id }}">Характеристики</span>
+                        {% else %}
+                            <span class="busy">Отключён</span>
+                        {% endif %}
+                    </summary>
+
+                    <p>{{ pc.cpu }}</p>
+                    <p>{{ pc.gpu }}</p>
+                    <p>{{ pc.ram }} ГБ · {{ pc.monitor_hz }} Гц</p>
+                    {% if pc.is_active %}
+                        <button type="button" class="book" value="{{ pc.id }}"
+                                data-number="{{ pc.number }}"
+                                data-price="{{ tariff.price_per_hour }}" hidden>
+                            Забронировать
+                        </button>
+                    {% endif %}
+
+                </details>
+
+            {% else %}
+
+                <p>В этом зале пока нет компьютеров</p>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>Каталог пока пуст</p>
+
+    {% endfor %}
+
+</section>
+
+<script src="{{ url_for('static', path='script.js') }}?v=8"></script>
+
+{% endblock %}

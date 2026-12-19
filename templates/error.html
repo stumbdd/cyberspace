@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Ошибка | CyberSpace{% endblock %}
+
+{% block content %}
+<section class="auth">
+    <h1>Ошибка {{ code | default(403) }}</h1>
+    <p role="alert">{{ error }}</p>
+    {% if code == 422 %}
+        <a href="/admin">Вернуться к управлению</a>
+    {% else %}
+        <a href="/">На главную</a>
+    {% endif %}
+</section>
+{% endblock %}

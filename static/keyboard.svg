@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+<defs>
+    <linearGradient id="top" x2="0.2" y2="1">
+        <stop stop-color="#4c5059"/><stop offset="1" stop-color="#282b32"/>
+    </linearGradient>
+    <linearGradient id="body" x2="0" y2="1">
+        <stop stop-color="#727480"/><stop offset="0.5" stop-color="#2c3036"/><stop offset="1" stop-color="#131518"/>
+    </linearGradient>
+    <linearGradient id="lime" x2="0.2" y2="1">
+        <stop stop-color="#d7ff70"/><stop offset="1" stop-color="#9ded31"/>
+    </linearGradient>
+    <radialGradient id="light">
+        <stop stop-color="#b2ed44" stop-opacity=".48"/><stop offset="1" stop-color="#b2ed44" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M0 32V0H32" fill="none" stroke="#adf33a" stroke-opacity=".16"/>
+    </pattern>
+    <g id="cap">
+        <rect x="1" y="6" width="55" height="52" rx="8" fill="#060809"/>
+        <rect y="2" width="54" height="52" rx="7" fill="#131519" stroke="#585b5d"/>
+        <path d="M1 43L6 10H48L53 45Q53 51 46 51H8Q1 51 1 43" fill="#1e2025"/>
+        <rect x="3" width="47" height="43" rx="6" fill="url(#top)" stroke="#858992" stroke-width="1.2"/>
+        <path d="M6 38Q7 41 13 41H42Q47 41 48 37" stroke="#12151a" fill="none"/>
+    </g>
+    <g id="hot">
+        <rect x="1" y="5" width="55" height="53" rx="8" fill="#050805"/>
+        <rect y="3" width="54" height="51" rx="7" fill="#5b871d" stroke="#befe41"/>
+        <rect x="3" width="47" height="43" rx="6" fill="url(#lime)" stroke="#ebffab" stroke-width="1.6"/>
+    </g>
+</defs>
+<ellipse cx="437" cy="210" rx="411" ry="300" fill="url(#light)"/>
+<path d="M0 0H760V460H0Z" fill="url(#grid)" />
+<g fill="none" stroke="#bef64c" stroke-opacity=".5">
+    <path d="M157 92h15m-7.5-7.5v15M89 337h15m-7.5-7.5v15M580 381h15m-7.5-7.5v15"/>
+    <path d="M224 406L730 238M244 409L750 241"/>
+</g>
+<g transform="translate(88 172) rotate(-19) skewX(13) scale(1 .88)">
+    <rect x="-14" y="-6" width="855" height="338" fill="#050706" rx="19"/>
+    <rect x="-14" y="-9" width="855" height="332" fill="#9adf25" rx="16"/>
+    <rect x="-15" y="-14" width="855" height="332" fill="url(#body)" stroke="#535853" rx="15"/>
+    <rect x="-16" y="-20" width="855" height="326" fill="#17191c" stroke="#717873" stroke-width="2" rx="14"/>
+    <rect x="-8" y="-10" width="836" height="304" fill="#0c0e0e" stroke="#434948" rx="9"/>
+    <ellipse cx="188" cy="124" rx="185" ry="151" fill="url(#light)"/>
+    <g transform="translate(0 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#bcf651" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold">ESC</text></g>
+    <g transform="translate(59 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">1</text></g>
+    <g transform="translate(118 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">2</text></g>
+    <g transform="translate(177 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">3</text></g>
+    <g transform="translate(236 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">4</text></g>
+    <g transform="translate(295 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">5</text></g>
+    <g transform="translate(354 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">6</text></g>
+    <g transform="translate(413 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">7</text></g>
+    <g transform="translate(472 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">8</text></g>
+    <g transform="translate(531 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">9</text></g>
+    <g transform="translate(590 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">0</text></g>
+    <g transform="translate(649 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">-</text></g>
+    <g transform="translate(708 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">=</text></g>
+    <g transform="translate(767 0)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">←</text></g>
+    <g transform="translate(0 58)"><use href="#cap" transform="scale(1.5 1)"/><text x="39" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold">TAB</text></g>
+    <g transform="translate(88.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">Q</text></g>
+    <g transform="translate(147.5 58)"><use href="#hot" transform="scale(1 1)"/><text x="26" y="28" fill="#172007" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">W</text></g>
+    <g transform="translate(206.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">E</text></g>
+    <g transform="translate(265.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">R</text></g>
+    <g transform="translate(324.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">T</text></g>
+    <g transform="translate(383.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">Y</text></g>
+    <g transform="translate(442.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">U</text></g>
+    <g transform="translate(501.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">I</text></g>
+    <g transform="translate(560.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">O</text></g>
+    <g transform="translate(619.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">P</text></g>
+    <g transform="translate(678.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">[</text></g>
+    <g transform="translate(737.5 58)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">]</text></g>
+    <g transform="translate(0 116)"><use href="#cap" transform="scale(1.75 1)"/><text x="45.5" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold">CAPS</text></g>
+    <g transform="translate(103.25 116)"><use href="#hot" transform="scale(1 1)"/><text x="26" y="28" fill="#172007" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">A</text></g>
+    <g transform="translate(162.25 116)"><use href="#hot" transform="scale(1 1)"/><text x="26" y="28" fill="#172007" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">S</text></g>
+    <g transform="translate(221.25 116)"><use href="#hot" transform="scale(1 1)"/><text x="26" y="28" fill="#172007" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">D</text></g>
+    <g transform="translate(280.25 116)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">F</text></g>
+    <g transform="translate(339.25 116)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">G</text></g>
+    <g transform="translate(398.25 116)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">H</text></g>
+    <g transform="translate(457.25 116)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">J</text></g>
+    <g transform="translate(516.25 116)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">K</text></g>
+    <g transform="translate(575.25 116)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">L</text></g>
+    <g transform="translate(634.25 116)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">;</text></g>
+    <g transform="translate(693.25 116)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">'</text></g>
+    <g transform="translate(0 174)"><use href="#cap" transform="scale(2.25 1)"/><text x="58.5" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold">SHIFT</text></g>
+    <g transform="translate(132.75 174)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">Z</text></g>
+    <g transform="translate(191.75 174)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">X</text></g>
+    <g transform="translate(250.75 174)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">C</text></g>
+    <g transform="translate(309.75 174)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">V</text></g>
+    <g transform="translate(368.75 174)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">B</text></g>
+    <g transform="translate(427.75 174)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">N</text></g>
+    <g transform="translate(486.75 174)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">M</text></g>
+    <g transform="translate(545.75 174)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">,</text></g>
+    <g transform="translate(604.75 174)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">.</text></g>
+    <g transform="translate(663.75 174)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">/</text></g>
+    <g transform="translate(0 232)"><use href="#cap" transform="scale(1.25 1)"/><text x="32.5" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold">CTRL</text></g>
+    <g transform="translate(73.75 232)"><use href="#cap" transform="scale(1.25 1)"/><text x="32.5" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">◆</text></g>
+    <g transform="translate(147.5 232)"><use href="#cap" transform="scale(1.25 1)"/><text x="32.5" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold">ALT</text></g>
+    <g transform="translate(221.25 232)"><use href="#cap" transform="scale(6.25 1)"/><path d="M137 24h66" stroke="#baff48" stroke-width="3" stroke-linecap="round"/></g>
+    <g transform="translate(590 232)"><use href="#cap" transform="scale(1.25 1)"/><text x="32.5" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold">ALT</text></g>
+    <g transform="translate(663.75 232)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold">FN</text></g>
+    <g transform="translate(722.75 232)"><use href="#cap" transform="scale(1.25 1)"/><text x="32.5" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold">CTRL</text></g>
+    <g transform="translate(796.5 232)"><use href="#cap" transform="scale(1 1)"/><text x="26" y="28" fill="#d4d7da" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="bold">←</text></g>
+</g>
+</svg>

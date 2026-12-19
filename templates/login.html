@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Вход | CyberSpace{% endblock %}
+
+{% block content %}
+
+<form class="auth" action="/login" method="post">
+
+    <h1>Вход</h1>
+
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    <label>Логин
+        <input type="text" name="username" autocomplete="username" maxlength="50" required>
+    </label>
+
+    <label>Пароль
+        <input type="password" name="password" autocomplete="current-password" maxlength="128" required>
+    </label>
+
+    <button type="submit">Войти</button>
+
+    <a href="/register">Создать аккаунт</a>
+</form>
+
+{% endblock %}

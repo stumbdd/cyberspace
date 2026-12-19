@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация | CyberSpace{% endblock %}
+
+{% block content %}
+
+<form class="auth" action="/register" method="post">
+    <h1>Регистрация</h1>
+
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    <label>Логин
+        <input type="text" name="username" title="Буквы, цифры и подчёркивание" autocomplete="username" minlength="3" maxlength="50" required>
+    </label>
+
+    <small>Логин от 3 символов. Буквы, цифры и подчёркивание.</small>
+
+    <label>Почта
+        <input type="email" name="email" autocomplete="email" maxlength="100" required>
+    </label>
+
+    <label>Пароль (от 8 символов)
+        <input type="password" autocomplete="new-password" name="password" minlength="8" maxlength="128" required>
+    </label>
+
+    <label>Повтори пароль
+        <input type="password" autocomplete="new-password" name="confirm" minlength="8" maxlength="128" required>
+    </label>
+
+    <button type="submit">Создать аккаунт</button>
+
+    <a href="/login">Уже есть аккаунт? Войти</a>
+
+</form>
+
+{% endblock %}
